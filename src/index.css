@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent-h: 172;
+  --glass-color: #0f172a;
+  --glass-alpha: 0.7;
+
+  --bg: #0b1220;
+  --bg-elevated: #111a2c;
+  --surface: #16213a;
+  --surface-2: #1c2a47;
+  --border: #253654;
+  --text: #e6edf7;
+  --text-dim: #94a3b8;
+  --accent: hsl(var(--accent-h) 72% 46%);
+  --accent-soft: hsl(var(--accent-h) 72% 46% / 0.16);
+  --accent-text: #ffffff;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --error: #f87171;
+  --shadow: 0 8px 30px rgb(0 0 0 / 0.4);
+}
+
+[data-theme='light'] {
+  --bg: #f1f5f9;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #e8eef6;
+  --border: #d4dde9;
+  --text: #0f172a;
+  --text-dim: #55627a;
+  --accent: hsl(var(--accent-h) 68% 36%);
+  --accent-soft: hsl(var(--accent-h) 68% 36% / 0.12);
+  --shadow: 0 6px 24px rgb(15 23 42 / 0.12);
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+.glass {
+  background: color-mix(in srgb, var(--glass-color) calc(var(--glass-alpha) * 100%), transparent);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+}
+
+.low-resource .glass {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--surface);
+}
+
+.low-resource * {
+  transition: none !important;
+  animation: none !important;
+}
+
+.panel-surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface-2); border-radius: 6px; border: 2px solid var(--surface); }
+::-webkit-scrollbar-thumb:hover { background: var(--border); }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-in { animation: fade-in 0.18s ease-out; }
+
+@keyframes toolbar-autohide {
+  from { opacity: 1; }
+  to { opacity: 0.25; }
+}
+.toolbar-dim { animation: toolbar-autohide 1.2s ease forwards; }
